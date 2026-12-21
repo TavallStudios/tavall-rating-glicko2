@@ -19,7 +19,6 @@ java {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
 }
 
@@ -59,19 +58,6 @@ publishing {
         create<MavenPublication>("mavenJava") {
             from(components["java"])
             artifactId = "tavall-rating-glicko2"
-        }
-    }
-    repositories {
-        val token = providers.environmentVariable("GITHUB_TOKEN")
-        if (token.isPresent) {
-            maven {
-                name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/TavallStudios/tavall-rating-glicko2")
-                credentials {
-                    username = providers.environmentVariable("GITHUB_ACTOR").orNull
-                    password = token.get()
-                }
-            }
         }
     }
 }
