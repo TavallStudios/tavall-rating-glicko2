@@ -13,7 +13,7 @@ version = providers.gradleProperty("tavallVersion")
     .get()
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    toolchain.languageVersion = JavaLanguageVersion.of(27)
     withSourcesJar()
     withJavadocJar()
 }
